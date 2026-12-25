@@ -106,6 +106,8 @@
       <button class="close-btn" onclick="closeCart()">Close</button>
       <h2>Your Cart</h2>
       <div id="cart-items"></div>
+      <div class="cart-item"><span>Subtotal</span><span>Rs <span id="cart-subtotal">0</span></span></div>
+      <div class="cart-item"><span>GST (4%)</span><span>Rs <span id="cart-gst">0</span></span></div>
       <div class="total"><span>Total</span><span>Rs <span id="cart-total">0</span></span></div>
       <form id="order-form">
         <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE" />
@@ -353,9 +355,15 @@
           </div>`
         ).join("");
       }
-      const total = cart.reduce((s, p) => s + p.price, 0);
+      const subtotal = cart.reduce((s, p) => s + p.price, 0);
+      const gst = Math.round(subtotal * 0.04);
+      const total = subtotal + gst;
+      document.getElementById("cart-subtotal").textContent = subtotal;
+      document.getElementById("cart-gst").textContent = gst;
       document.getElementById("cart-total").textContent = total;
-      document.getElementById("order-summary").value = cart.map(p => `${p.name} (Rs ${p.price})`).join("\n") + `\nTotal: Rs ${total}`;
+      document.getElementById("order-summary").value =
+        cart.map(p => `${p.name} (Rs ${p.price})`).join("\n") +
+        `\nSubtotal: Rs ${subtotal}\nGST (4%): Rs ${gst}\nTotal: Rs ${total}`;
       document.getElementById("cart-modal").classList.add("open");
     }
 
