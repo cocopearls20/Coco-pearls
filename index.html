@@ -107,10 +107,11 @@
       <h2>Your Cart</h2>
       <div id="cart-items"></div>
       <div class="cart-item"><span>Subtotal</span><span>Rs <span id="cart-subtotal">0</span></span></div>
+      <div class="cart-item"><span>Delivery Charges</span><span>Rs <span id="cart-delivery">0</span></span></div>
       <div class="cart-item"><span>GST (4%)</span><span>Rs <span id="cart-gst">0</span></span></div>
       <div class="total"><span>Total</span><span>Rs <span id="cart-total">0</span></span></div>
       <form id="order-form">
-        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE" />
+        <input type="hidden" name="access_key" value="B3dc02f2-6174-4216-9344-932aaf359e8d" />
         <input type="hidden" name="subject" value="New COD Order — Coco Pearls" />
         <input type="hidden" name="order_summary" id="order-summary" />
         <label>Full Name</label>
@@ -126,6 +127,8 @@
   </div>
 
   <script>
+    const DELIVERY_FEE = 250;
+
     const PRODUCTS = [
       // Rings
       { name: "Clover Spark Ring (adjustable)", cat: "Rings", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Clover_spark_ring.jpg?v=1792670179", desc: "Gold diamond-studded adjustable ring with black clover center." },
@@ -322,7 +325,7 @@
 
     function renderProducts() {
       const list = activeCat === "All" ? PRODUCTS : PRODUCTS.filter(p => p.cat === activeCat);
-      document.getElementById("grid").innerHTML = list.map((p, i) => `
+      document.getElementById("grid").innerHTML = list.map((p) => `
         <article class="card">
           <img src="${p.img}" alt="${p.name}" loading="lazy" />
           <div class="card-body">
@@ -356,14 +359,16 @@
         ).join("");
       }
       const subtotal = cart.reduce((s, p) => s + p.price, 0);
+      const delivery = cart.length ? DELIVERY_FEE : 0;
       const gst = Math.round(subtotal * 0.04);
-      const total = subtotal + gst;
+      const total = subtotal + delivery + gst;
       document.getElementById("cart-subtotal").textContent = subtotal;
+      document.getElementById("cart-delivery").textContent = delivery;
       document.getElementById("cart-gst").textContent = gst;
       document.getElementById("cart-total").textContent = total;
       document.getElementById("order-summary").value =
         cart.map(p => `${p.name} (Rs ${p.price})`).join("\n") +
-        `\nSubtotal: Rs ${subtotal}\nGST (4%): Rs ${gst}\nTotal: Rs ${total}`;
+        `\nSubtotal: Rs ${subtotal}\nDelivery Charges: Rs ${delivery}\nGST (4%): Rs ${gst}\nTotal: Rs ${total}`;
       document.getElementById("cart-modal").classList.add("open");
     }
 
@@ -382,17 +387,21 @@
       if (!cart.length) { document.getElementById("status").textContent = "Add at least one item first."; return; }
       const status = document.getElementById("status");
       status.textContent = "Sending order...";
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST", body: new FormData(e.target)
-      });
-      const data = await res.json();
-      if (data.success) {
-        status.textContent = "Order placed! We will confirm via WhatsApp shortly.";
-        cart = [];
-        document.getElementById("cart-count").textContent = 0;
-        e.target.reset();
-      } else {
-        status.textContent = "Something went wrong. Please try again.";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST", body: new FormData(e.target)
+        });
+        const data = await res.json();
+        if (data.success) {
+          status.textContent = "Order placed! We will confirm via WhatsApp shortly.";
+          cart = [];
+          document.getElementById("cart-count").textContent = 0;
+          e.target.reset();
+        } else {
+          status.textContent = data.message || "Web3Forms error. Please check your access key.";
+        }
+      } catch (err) {
+        status.textContent = "Network error. Please try again.";
       }
     });
 
