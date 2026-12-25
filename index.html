@@ -3,259 +3,94 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coco Pearls — Minimal Stainless Steel Jewelry</title>
+  <title>Coco Pearls — Tarnish-Free Stainless Steel Jewelry</title>
   <style>
     :root {
-      --bg: #faf8f5;
-      --surface: #ffffff;
-      --text: #1c1917;
-      --muted: #78716c;
-      --border: #e7e5e4;
-      --accent: #1f2e24;
-      --accent-hover: #141f18;
+      --bg: #111311;
+      --card: #1a1e1a;
+      --border: #2a312a;
+      --text: #f3f1ec;
+      --muted: #b0b3ab;
+      --accent: #2c4a3e;
+      --accent-hover: #3a6152;
+      --gold: #d4b475;
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.5;
-    }
-    .announcement {
-      background: var(--accent);
-      color: #fff;
-      text-align: center;
-      font-size: 13px;
-      padding: 8px 16px;
-      letter-spacing: 0.3px;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
     header {
-      background: var(--surface);
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 0;
-      z-index: 40;
+      position: sticky; top: 0; z-index: 20;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 16px 20px; background: rgba(17,19,17,0.95);
+      border-bottom: 1px solid var(--border); backdrop-filter: blur(8px);
     }
-    .nav {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 16px 20px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .brand {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 22px;
-      letter-spacing: 0.8px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-    }
-    .search-box { flex: 1; max-width: 380px; display: flex; }
-    .search-box input {
-      width: 100%;
-      padding: 8px 14px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      background: var(--bg);
-      outline: none;
-    }
+    .brand { font-family: Georgia, serif; font-size: 1.35rem; letter-spacing: 0.12em; font-weight: 600; }
     .cart-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 9px 16px;
-      border-radius: 6px;
-      font-size: 14px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      font-weight: 500;
+      background: var(--accent); color: var(--text); border: 1px solid var(--accent-hover);
+      padding: 8px 16px; border-radius: 6px; font-weight: 600; cursor: pointer;
     }
-    .cart-btn:hover { background: var(--accent-hover); }
-    .hero {
-      max-width: 1180px;
-      margin: 28px auto 20px;
-      padding: 48px 24px;
-      background: linear-gradient(135deg, #f1ede6 0%, #e8e2d7 100%);
-      border-radius: 12px;
-      text-align: center;
-    }
-    .hero h1 {
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 36px;
-      font-weight: 500;
-      margin-bottom: 10px;
-      color: var(--text);
-    }
-    .hero p { color: var(--muted); font-size: 15px; max-width: 520px; margin: 0 auto; }
+    .hero { text-align: center; padding: 48px 20px 28px; max-width: 680px; margin: 0 auto; }
+    .hero h1 { font-family: Georgia, serif; font-size: 2rem; font-weight: 500; margin-bottom: 12px; }
+    .hero p { color: var(--muted); font-size: 0.98rem; }
     .filters {
-      max-width: 1180px;
-      margin: 0 auto 20px;
-      padding: 0 20px;
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
+      display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+      padding: 0 16px 28px; max-width: 1100px; margin: 0 auto;
     }
     .filter-btn {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      padding: 7px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      cursor: pointer;
-      color: var(--text);
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      padding: 8px 16px; border-radius: 999px; font-size: 0.9rem; cursor: pointer;
     }
-    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .filter-btn.active { background: var(--accent); color: var(--text); border-color: var(--accent-hover); }
     .grid {
-      max-width: 1180px;
-      margin: 0 auto 60px;
-      padding: 0 20px;
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 22px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 20px; max-width: 1100px; margin: 0 auto; padding: 0 20px 60px;
     }
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: transform 0.15s ease, box-shadow 0.15s ease;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden; display: flex; flex-direction: column;
     }
-    .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.05); }
-    .card img { width: 100%; height: 240px; object-fit: cover; background: #f0ece4; }
-    .card-body { padding: 14px; display: flex; flex-direction: column; flex: 1; gap: 6px; }
-    .card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
-    .card-title { font-size: 15px; font-weight: 600; color: var(--text); }
-    .card-desc { font-size: 13px; color: var(--muted); flex: 1; }
-    .card-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 10px; }
-    .price { font-size: 15px; font-weight: 700; color: var(--text); }
+    .card img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: #222; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; flex: 1; }
+    .cat { font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .title { font-size: 1.05rem; font-weight: 600; margin-bottom: 6px; }
+    .desc { font-size: 0.86rem; color: var(--muted); margin-bottom: 14px; flex: 1; }
+    .card-foot { display: flex; justify-content: space-between; align-items: center; }
+    .price { font-weight: 700; color: var(--text); font-size: 1.05rem; }
     .add-btn {
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      cursor: pointer;
+      background: var(--accent); color: var(--text); border: none;
+      padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;
     }
     .add-btn:hover { background: var(--accent-hover); }
-    .overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.45); display: none; z-index: 60; }
-    .overlay.open { display: block; }
-    .drawer {
-      position: fixed;
-      top: 0;
-      right: -440px;
-      width: 100%;
-      max-width: 420px;
-      height: 100%;
-      background: var(--surface);
-      z-index: 70;
-      display: flex;
-      flex-direction: column;
-      transition: right 0.25s ease;
-      box-shadow: -8px 0 30px rgba(0,0,0,0.12);
+    /* Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
+      z-index: 50; justify-content: center; align-items: center; padding: 16px;
     }
-    .drawer.open { right: 0; }
-    .drawer-header {
-      padding: 18px 20px;
-      border-bottom: 1px solid var(--border);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
+      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; padding: 24px;
     }
-    .close-btn { background: none; border: none; font-size: 22px; cursor: pointer; color: var(--muted); }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 16px 20px; }
-    .cart-item {
-      display: flex;
-      gap: 12px;
-      padding: 12px 0;
-      border-bottom: 1px solid var(--border);
-      align-items: center;
+    .modal h2 { font-family: Georgia, serif; margin-bottom: 16px; }
+    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
+    .remove-btn { background: none; border: none; color: #e06c75; cursor: pointer; font-size: 0.85rem; }
+    .total { font-weight: 700; font-size: 1.1rem; margin: 16px 0; display: flex; justify-content: space-between; }
+    form label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 12px; margin-bottom: 4px; }
+    form input, form textarea {
+      width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 0.95rem;
     }
-    .cart-item img { width: 60px; height: 60px; object-fit: cover; border-radius: 6px; }
-    .cart-item-info { flex: 1; }
-    .cart-item-title { font-size: 14px; font-weight: 600; }
-    .cart-item-price { font-size: 13px; color: var(--muted); }
-    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
-    .qty-btn { width: 24px; height: 24px; border: 1px solid var(--border); background: var(--bg); border-radius: 4px; cursor: pointer; }
-    .drawer-footer { padding: 18px 20px; border-top: 1px solid var(--border); background: #faf9f7; }
-    .summary-row { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 6px; }
-    .summary-row.total { font-size: 16px; font-weight: 700; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-    .checkout-btn {
-      width: 100%;
-      background: var(--accent);
-      color: #fff;
-      border: none;
-      padding: 12px;
-      border-radius: 6px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 12px;
+    .submit-btn {
+      width: 100%; margin-top: 18px; padding: 12px; background: var(--accent);
+      color: var(--text); border: none; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer;
     }
-    .checkout-btn:hover { background: var(--accent-hover); }
-    .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; z-index: 80; padding: 16px; }
-    .modal.open { display: flex; }
-    .modal-card {
-      background: var(--surface);
-      border-radius: 12px;
-      width: 100%;
-      max-width: 480px;
-      max-height: 92vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.2);
-    }
-    .modal-card h2 { font-family: Georgia, serif; font-size: 22px; margin-bottom: 4px; }
-    .form-group { margin-bottom: 12px; }
-    .form-group label { display: block; font-size: 13px; font-weight: 500; margin-bottom: 4px; }
-    .form-group input, .form-group textarea {
-      width: 100%;
-      padding: 10px 12px;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    .cod-badge {
-      background: #f0f4f1;
-      border: 1px solid #d2ded5;
-      color: var(--accent);
-      padding: 10px 12px;
-      border-radius: 6px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      font-weight: 500;
-    }
-    .success-box { text-align: center; padding: 18px 8px; }
-    .success-icon {
-      width: 54px; height: 54px; border-radius: 50%; background: #e6f0e8; color: var(--accent);
-      font-size: 26px; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 12px;
-    }
-    footer { text-align: center; padding: 28px 20px; color: var(--muted); font-size: 13px; border-top: 1px solid var(--border); background: var(--surface); }
-    @media (max-width: 640px) { .search-box { display: none; } .hero h1 { font-size: 28px; } }
+    .close-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; }
+    #status { margin-top: 12px; font-size: 0.9rem; color: var(--gold); }
   </style>
 </head>
 <body>
-
-  <div class="announcement">Free Cash on Delivery across Pakistan on orders over Rs 3,000 ✨</div>
-
   <header>
-    <div class="nav">
-      <a href="#" class="brand">COCO PEARLS</a>
-      <div class="search-box">
-        <input type="text" id="searchInput" placeholder="Search stainless steel jewelry..." />
-      </div>
-      <button class="cart-btn" id="openCartBtn">Cart (<span id="cartCount">0</span>)</button>
-    </div>
+    <div class="brand">COCO PEARLS</div>
+    <button class="cart-btn" onclick="openCart()">Cart ( <span id="cart-count">0</span> )</button>
   </header>
 
   <section class="hero">
@@ -263,263 +98,171 @@
     <p>Waterproof, hypoallergenic everyday pieces crafted to stay bright. Cash on Delivery nationwide.</p>
   </section>
 
-  <div class="filters" id="filterBar">
-    <button class="filter-btn active" data-cat="All">All</button>
-    <button class="filter-btn" data-cat="Bracelets">Bracelets</button>
-    <button class="filter-btn" data-cat="Handcuffs">Handcuffs</button>
-  </div>
+  <div class="filters" id="filters"></div>
+  <main class="grid" id="grid"></main>
 
-  <main class="grid" id="productGrid"></main>
-
-  <footer>© 2026 Coco Pearls — Stainless Steel Jewelry • Nationwide COD</footer>
-
-  <div class="overlay" id="overlay"></div>
-
-  <aside class="drawer" id="cartDrawer">
-    <div class="drawer-header">
+  <div class="modal-bg" id="cart-modal">
+    <div class="modal">
+      <button class="close-btn" onclick="closeCart()">Close</button>
       <h2>Your Cart</h2>
-      <button class="close-btn" id="closeCartBtn">×</button>
-    </div>
-    <div class="drawer-body" id="cartItems"></div>
-    <div class="drawer-footer">
-      <div class="summary-row"><span>Subtotal</span><span id="cartSubtotal">Rs 0</span></div>
-      <div class="summary-row"><span>Delivery (COD)</span><span id="cartShipping">Rs 250</span></div>
-      <div class="summary-row total"><span>Total</span><span id="cartTotal">Rs 0</span></div>
-      <button class="checkout-btn" id="proceedCheckoutBtn">Proceed to Checkout (COD)</button>
-    </div>
-  </aside>
-
-  <div class="modal" id="checkoutModal">
-    <div class="modal-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-        <h2>Cash on Delivery Checkout</h2>
-        <button class="close-btn" id="closeCheckoutBtn">×</button>
-      </div>
-      <form id="codForm">
-        <div class="cod-badge">Payment Method: Cash on Delivery (Pay when your parcel arrives)</div>
-        <div class="form-group"><label>Full Name *</label><input type="text" name="customer_name" required placeholder="e.g. Ayesha Khan" /></div>
-        <div class="form-group"><label>Phone Number (WhatsApp) *</label><input type="tel" name="phone" required placeholder="03XX-XXXXXXX" /></div>
-        <div class="form-group"><label>Email (Optional)</label><input type="email" name="email" placeholder="you@example.com" /></div>
-        <div class="form-group"><label>City *</label><input type="text" name="city" required placeholder="e.g. Karachi, Lahore, Islamabad" /></div>
-        <div class="form-group"><label>Complete Delivery Address *</label><textarea name="address" rows="3" required placeholder="House/Flat #, Street, Block/Sector, Nearby landmark"></textarea></div>
-        <div id="modalTotalSummary" style="font-size:14px; font-weight:600; margin:12px 0; color:var(--accent);"></div>
-        <button type="submit" class="checkout-btn" id="submitOrderBtn">Place COD Order</button>
+      <div id="cart-items"></div>
+      <div class="total"><span>Total</span><span>Rs <span id="cart-total">0</span></span></div>
+      <form id="order-form">
+        <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY_HERE" />
+        <input type="hidden" name="subject" value="New COD Order — Coco Pearls" />
+        <input type="hidden" name="order_summary" id="order-summary" />
+        <label>Full Name</label>
+        <input type="text" name="name" required placeholder="Your full name" />
+        <label>Phone Number (WhatsApp)</label>
+        <input type="tel" name="phone" required placeholder="03XX-XXXXXXX" />
+        <label>Delivery Address & City</label>
+        <textarea name="address" rows="3" required placeholder="House/Street, Area, City"></textarea>
+        <button type="submit" class="submit-btn">Place COD Order</button>
+        <div id="status"></div>
       </form>
-      <div id="orderSuccess" class="success-box" style="display:none;">
-        <div class="success-icon">✓</div>
-        <h2>Order Confirmed!</h2>
-        <p style="color:var(--muted); font-size:14px; margin:8px 0 14px;">Thank you for shopping with Coco Pearls. Your Cash on Delivery order has been received and will be confirmed shortly.</p>
-        <div id="orderReceiptId" style="font-weight:700; font-size:14px; margin-bottom:16px;"></div>
-        <button class="checkout-btn" id="doneSuccessBtn">Continue Shopping</button>
-      </div>
     </div>
   </div>
 
   <script>
-    const CONFIG = {
-      WEB3FORMS_ACCESS_KEY: "b3dc02f2-6174-4216-9344-932aaf359e8d",
-      FREE_SHIPPING_THRESHOLD: 3000,
-      STANDARD_SHIPPING: 250
-    };
-
-    // Real ACTIVE products pulled directly from your Coco Pearls Shopify store
     const PRODUCTS = [
-      { id: 1, title: "Butterfly Bliss Bracelet", category: "Bracelets", price: 650, desc: "Stainless steel bracelet that blends elegance and durability.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/butterflyblissbracelet_c07fe274-8301-4303-8e7e-e0ef5dd45afb.jpg?v=1759064338" },
-      { id: 2, title: "Clover Charm Bracelet", category: "Bracelets", price: 650, desc: "Beautifully crafted stainless steel bracelet perfect for any occasion.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/clovercharm_3_bracelet.jpg?v=1759088074" },
-      { id: 3, title: "Clover Tube Bracelet", category: "Bracelets", price: 650, desc: "Sleek stainless steel bracelet crafted for durability and elegance.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/clovertube_2_bracelet.jpg?v=1759088726" },
-      { id: 4, title: "Crystal Glam Tennis Bracelet", category: "Bracelets", price: 800, desc: "Luxurious stainless steel tennis bracelet with sparkling crystals.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/crystalglamtenisbracelet.jpg?v=1759089525" },
-      { id: 5, title: "Dainty Links Bracelet", category: "Bracelets", price: 850, desc: "Chic stainless steel link bracelet designed for everyday wear.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/daintylinks_2_bracelet.jpg?v=1772124967" },
-      { id: 6, title: "Diamond Luster Bracelet", category: "Bracelets", price: 750, desc: "Luxurious stainless steel bracelet with a radiant luster finish.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/diamond_luster_bracelet_2.jpg?v=1768911283" },
-      { id: 7, title: "Diamond Studded Watch Band Bracelet", category: "Bracelets", price: 1500, desc: "Premium stainless steel watch-band style statement bracelet.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/diamondstuddedwatchbandbracelet.jpg?v=1759091525" },
-      { id: 8, title: "Diamond Twisted Rope Trio Bracelet", category: "Bracelets", price: 800, desc: "Sparkling diamond accents on a unique twisted rope design.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/dimaondtwistedropetrio3bracelet.jpg?v=1759091692" },
-      { id: 9, title: "Emerald Chain Bracelet", category: "Bracelets", price: 700, desc: "Stainless steel bracelet featuring vibrant emerald accents.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_02e45fad-53d3-49fc-a465-fa5ff70bfcbd.jpg?v=1789383600" },
-      { id: 10, title: "Floral Cosmo Bracelet", category: "Bracelets", price: 650, desc: "Unique stainless steel bracelet accented with radiant emerald details.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/floralcosmosbracelet.jpg?v=1759093211" },
-      { id: 11, title: "Golden Clover Bracelet", category: "Bracelets", price: 650, desc: "High-quality stainless steel bracelet with a classic clover motif.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/goldenclover2bracelet.jpg?v=1759317261" },
-      { id: 12, title: "Golden Petal Bracelet", category: "Bracelets", price: 650, desc: "Delicate petals in anti-tarnish gold-plated stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/goldenpetalsbracelet.jpg?v=1759317810" },
-      { id: 13, title: "Heart-Beat Charm Bracelet", category: "Bracelets", price: 730, desc: "Modern heart-beat charm in waterproof stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/heartbeatcharm_2_bracelet.jpg?v=1759318287" },
-      { id: 14, title: "Little Clover Bracelet", category: "Bracelets", price: 600, desc: "Delicate everyday clover bracelet crafted in stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/little_clover_bracelet.png?v=1773277951" },
-      { id: 15, title: "3 Clover Double Chain Bracelet", category: "Bracelets", price: 650, desc: "Double-chain clover bracelet in white or black finish.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/3_clover_double_chain_bracelet.jpg?v=1761630945" },
-      { id: 16, title: "Mesh Majesty Bracelet", category: "Bracelets", price: 750, desc: "Refined mesh design in durable stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/mesh_majesty_2.jpg?v=1761488474" },
-      { id: 17, title: "Sparkle Loop Bracelet", category: "Bracelets", price: 600, desc: "Radiant sparkle loop design crafted in stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/sparkle_loop_2_bracelet.jpg?v=1759523719" },
-      { id: 18, title: "Morning Dew Bracelet", category: "Bracelets", price: 700, desc: "Sleek, minimal stainless steel design for daily wear.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Morning_Dew_Bracelet_1_1744b150-360c-4766-b2c0-a9d4e02baff2.jpg?v=1791263783" },
-      { id: 19, title: "Circle Charm Handcuff", category: "Handcuffs", price: 550, desc: "Sleek circle design cuff crafted in premium stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/circlecharmhandcuff.jpg?v=1759659720" },
-      { id: 20, title: "Coco Loop Handcuff", category: "Handcuffs", price: 900, desc: "Unique loop-style cuff blending durability and shine.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/cocoloophandcuff.png?v=1761713986" },
-      { id: 21, title: "Daisy Gold Handcuff", category: "Handcuffs", price: 800, desc: "Chic daisy gold cuff in tarnish-free stainless steel.", image: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/daisygoldhandcuff2.jpg?v=1759664268" }
-    ];
+      // Rings
+      { name: "Clover Spark Ring (adjustable)", cat: "Rings", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Clover_spark_ring.jpg?v=1792670179", desc: "Gold diamond-studded adjustable ring with black clover center." },
+      { name: "Signature Luxe Ring (adjustable)", cat: "Rings", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Signature_luxe_ring.jpg?v=1792589480", desc: "Gold-tone open-shank ring with black inlay and clear square gemstone." },
+      { name: "VD Glam Ring (adjustable)", cat: "Rings", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/VD_glam_ring_1.jpg?v=1792589119", desc: "Statement stainless steel ring with pavé clear stones." },
+      { name: "Gold Leaf Ring (adjustable)", cat: "Rings", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Gold_leaf_ring.jpg?v=1792588769", desc: "Gold leaf-shaped adjustable ring with pavé-set clear stones." },
+      { name: "Midnight Roman Ring (adjustable)", cat: "Rings", price: 350, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Midniroman_ring.jpg?v=1792588282", desc: "Signet-style ring with round black inlay and Roman numeral bezel." },
+      { name: "Stack Hook Ring (clear)", cat: "Rings", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Stack_Hook_Ring_clear_1.jpg?v=1791397264", desc: "Multi-band stackable hook ring with clear crystals." },
+      { name: "Stack Hook Ring (emerald)", cat: "Rings", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Stack_Hook_Ring_emerald_1.jpg?v=1791396824", desc: "Multi-band stackable hook ring with emerald-cut green stones." },
+      { name: "Candy Ring (adjustable)", cat: "Rings", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Candy_ring.jpg?v=1790462500", desc: "Multi-band ring with colorful gemstone accents." },
+      { name: "Diamond Disco Ring", cat: "Rings", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_Disco_Ring_3.jpg?v=1790461758", desc: "Dome-shaped ring with double rows of clear pavé stones." },
+      { name: "Starburst Dome Ring", cat: "Rings", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Starburst_Dome_Ring.jpg?v=1790459285", desc: "Ribbed dome ring with star motifs and gemstones." },
+      { name: "Pearl Striped Ring", cat: "Rings", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Pearl_Striped_Ring.png?v=1790458698", desc: "Wide gold ring with vertical white pearl inlay panels." },
+      { name: "Lace-cut Ring", cat: "Rings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Laser-cut_ring.jpg?v=1789744672", desc: "Openwork filigree pattern stainless steel ring." },
+      { name: "Dome Beaded Ring (adjustable)", cat: "Rings", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Dome_Beaded_Ring.png?v=1789741548", desc: "Layered gold ring with beaded center." },
+      { name: "Safety Pin Spiral Ring", cat: "Rings", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Safety_Pin_Spiral_Ring.jpg?v=1789738923", desc: "Edgy safety-pin spiral ring with pavé stones." },
+      { name: "Checkered Heart Ring", cat: "Rings", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Checked_heart_ring.jpg?v=1789737754", desc: "Gold signet ring with black-and-white checkered face." },
+      { name: "Cherry Pop Ring", cat: "Rings", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Cherry_pop_ring.jpg?v=1789736084", desc: "Playful pink cherry enamel signet ring." },
+      { name: "Triple Link Ring (adjustable)", cat: "Rings", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Triple_link_ring.png?v=1789731707", desc: "Multi-layered link ring with dangling stone charm." },
+      { name: "Honeycomb Sparkle Ring (adjustable)", cat: "Rings", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Honeycomb_Sparkle_Ring_1.png?v=1789731107", desc: "Open cuff ring with continuous honeycomb stone pattern." },
+      { name: "Ribbed Solitaire Ring", cat: "Rings", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Ribbed_Solitaire_Ring_9.jpg?v=1789728086", desc: "Textured ribbed band with clear solitaire gemstone." },
+      { name: "V-Cuff Ring", cat: "Rings", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/V_cuff_ring.png?v=1786739869", desc: "Open cuff ring with interlocking V motif." },
+      { name: "Black Wave Ring", cat: "Rings", price: 300, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Black_wave_ring.png?v=1783431811", desc: "Fluid wave silhouette with black finish." },
+      { name: "Red Wave Ring", cat: "Rings", price: 300, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Red_wave_ring.png?v=1783431635", desc: "Fluid wave silhouette with rich red finish." },
+      { name: "Chunky Weave Ring", cat: "Rings", price: 400, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Chunky_weave_ring.png?v=1783431174", desc: "Bold braided-weave adjustable ring." },
+      { name: "Multi Star Ring", cat: "Rings", price: 350, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_6d89be11-b7c3-46c7-b6d5-f1f3b48bc46d.png?v=1783428067", desc: "Delicate arrangement of star motifs." },
+      { name: "Timeless Coco Ring", cat: "Rings", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Timeless_coco_ring.png?v=1783168785", desc: "Classic diamond-studded stainless steel band." },
+      { name: "Rose Grid Ring", cat: "Rings", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Rose_grid_ring.png?v=1783168550", desc: "Rose gold diamond-studded grid pattern ring." },
+      { name: "Triple Sparkle Ring (band)", cat: "Rings", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/triplesparklerinfg.jpg?v=1776683201", desc: "Three-layer diamond-studded band ring." },
+      { name: "Emerald Empire Ring (band)", cat: "Rings", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/emeraldempirering_3.png?v=1776682266", desc: "Two layers of emerald green zircon stones." },
+      { name: "Roman Empire Ring (band)", cat: "Rings", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/romanempirering_3.png?v=1776681937", desc: "Black Roman numeral band with clear stones." },
 
-    let cart = JSON.parse(localStorage.getItem("cp_cart") || "[]");
-    let activeCategory = "All";
+      // Bracelets
+      { name: "Lucky Charms Bracelet", cat: "Bracelets", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Lucky_Charms_Bracelet.jpg?v=1791399033", desc: "Stainless steel bracelet with horseshoe, star, clover & heart charms." },
+      { name: "Beaded Double Chain Bracelet", cat: "Bracelets", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Beaded_Double_Chain_Bracelet.jpg?v=1791398522", desc: "Multi-strand chain bracelet with rhinestones & gold beads." },
+      { name: "4 Clover Bar Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/4_Clover_Bar_Bracelet.jpg?v=1791398018", desc: "Delicate chain bracelet with curved bar & clover charms." },
+      { name: "Foxtail Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Foxtail_bracelet.jpg?v=1791285646", desc: "Textured snake-style curb link stainless steel bracelet." },
+      { name: "Daily Spark Bracelet (thin)", cat: "Bracelets", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daily_spark_bracelet_thin.jpg?v=1791285272", desc: "Thin crystal-accented stainless steel tennis bracelet." },
+      { name: "Daily Spark Bracelet", cat: "Bracelets", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daily_spark_bracelet.jpg?v=1791284877", desc: "Gold-plated tennis-style bracelet with clear rhinestones." },
+      { name: "CD Luxe Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/CD_Luxe_Bracelet.jpg?v=1791141547", desc: "Oval link centerpiece paved with clear stones." },
+      { name: "Double Heart Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Double_heart_bracelet.jpg?v=1791123492", desc: "Gold chain bracelet with delicate heart charms." },
+      { name: "Roman Noir Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_90236ac1-9423-4067-81ad-a5781ccb2a2d.jpg?v=1791117941", desc: "Bold Roman numeral black & gold bracelet." },
+      { name: "Noir Mesh Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Noir_mesh_bracelet.png?v=1789735373", desc: "Gold mesh bracelet with black gemstone bezel." },
+      { name: "Box Bracelet", cat: "Bracelets", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Box_bracelet.png?v=1789734730", desc: "Sleek minimalist box-link stainless steel bracelet." },
+      { name: "Sunburst Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Sunburst_bracelet.png?v=1789155582", desc: "Textured sunburst heart charm bracelet." },
+      { name: "Love Layer Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_a2af8f62-6204-4538-a14e-c89e6d47b00f.png?v=1787433869", desc: "Multi-stranded layered everyday bracelet." },
+      { name: "Clover Cube Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Clover_cube_bracelet.png?v=1787496167", desc: "Chain bracelet with clover charm and box beads." },
+      { name: "Onyx Halo Bracelet", cat: "Bracelets", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Onyx_halo_bracelet.png?v=1786742340", desc: "Octagonal black & gold charm with clear crystal." },
+      { name: "Love Duo Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Love_duo_bracelet_1.png?v=1786741062", desc: "Dual heart and pearl charm chain bracelet." },
+      { name: "Infinity Ball Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Infinity_ball_bracelet_2.png?v=1786740431", desc: "Elongated oval links with infinity motif." },
+      { name: "Daisy Chain Bracelet", cat: "Bracelets", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daisy_chain_bracelet.png?v=1786127573", desc: "Delicate white daisy flower motif bracelet." },
+      { name: "Boho Chain Bracelet", cat: "Bracelets", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_6e08cf85-7626-43e7-be19-a50e46d071e0.jpg?v=1786124322", desc: "Colorful faceted gemstone bead bracelet." },
+      { name: "Lover Dream Bar Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Lover_dream_bar_bracelet.png?v=1783199016", desc: "Minimalist engraved bar stainless steel bracelet." },
+      { name: "Royal Onyx Bracelet", cat: "Bracelets", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Royal_onyx_bracelet.png?v=1783197984", desc: "Black Roman circle center with watch-style chain." },
+      { name: "Triple Bloom Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Triple_bloom_bracelet.png?v=1783197243", desc: "Double chain bracelet with triple flower motifs." },
+      { name: "Clover Tennis Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Clover_tennis_bracelet.png?v=1783171422", desc: "Clover motifs interlinked with shimmering stones." },
+      { name: "Blooming Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Blooming_Bracelet.png?v=1783170599", desc: "Double chain bracelet with floral motifs." },
+      { name: "Crystal Clover Bracelet", cat: "Bracelets", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Crystal_clover_bracelet.png?v=1782826052", desc: "Clover motifs adorned with shimmering crystals." },
+      { name: "Roman Chain Bracelet", cat: "Bracelets", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Roman_chain_bracelet.png?v=1782822842", desc: "Gold chain bracelet with black Roman dial." },
+      { name: "White Whisper Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/White_Whisper_Bracelet_1.png?v=1782730899", desc: "Minimalist white-accent quiet luxury bracelet." },
+      { name: "Royale Crown Bracelet", cat: "Bracelets", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Royale_crown_bracelet.png?v=1782730354", desc: "Diamond-accented regal crown motif bracelet." },
+      { name: "BowHeart Bracelet", cat: "Bracelets", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/BowHeart_Bracelet.png?v=1782657929", desc: "Delicate bow and heart clasp bracelet." },
+      { name: "Heart Orbit Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Heart_Orbit_Bracelet.png?v=1782656876", desc: "Heart charm encircled by sleek outer ring." },
+      { name: "Daisy Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daisy_Bracelet.png?v=1782590627", desc: "Gold daisy flower motif stainless steel bracelet." },
+      { name: "Wish Upon Bracelet", cat: "Bracelets", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Wish_upon_bracelet.png?v=1782594745", desc: "Star and clover charms on a gold chain." },
+      { name: "Royal Loop Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Royal_loop_bracelet.png?v=1782410206", desc: "Interlocking loops stainless steel bracelet." },
+      { name: "Starlight Wish Bracelet", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Starlight_wish_bracelet.png?v=1782391434", desc: "Celestial star and stone charm bracelet." },
+      { name: "Boho Gemstone Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Boho_gemstone_bracelet.png?v=1782390534", desc: "Colorful polished beads on stainless steel chain." },
+      { name: "Twin Heart Whisper Bracelet", cat: "Bracelets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Twin_heart_whisper_bracelet.png?v=1782389570", desc: "Intertwined twin hearts gold bracelet." },
+      { name: "Golden Essence Clover Bracelet", cat: "Bracelets", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/goldessencecloverbracelet_1.png?v=1775397320", desc: "Golden clover motifs with beaded chain accents." },
+      { name: "Gold Geometry Bracelet (black)", cat: "Bracelets", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/gold_geometryblack.png?v=1773312334", desc: "Geometric gold bracelet with black gemstone charm." },
+      { name: "Butterfly Link Bracelet (black)", cat: "Bracelets", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/butterflylinkbracelet_2.png?v=1773271157", desc: "Golden link bracelet with black butterflies & clear stones." },
 
-    const productGrid = document.getElementById("productGrid");
-    const cartCount = document.getElementById("cartCount");
-    const cartItemsEl = document.getElementById("cartItems");
-    const cartSubtotalEl = document.getElementById("cartSubtotal");
-    const cartShippingEl = document.getElementById("cartShipping");
-    const cartTotalEl = document.getElementById("cartTotal");
-    const overlay = document.getElementById("overlay");
-    const cartDrawer = document.getElementById("cartDrawer");
-    const checkoutModal = document.getElementById("checkoutModal");
-    const codForm = document.getElementById("codForm");
-    const orderSuccess = document.getElementById("orderSuccess");
+      // Handcuffs
+      { name: "Midnight Diamond Handcuff", cat: "Handcuffs", price: 1000, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Midnight_Diamond_Handcuff.jpg?v=1791399706", desc: "Black enamel sections with clear pavé-set stones." },
+      { name: "Daily Spark Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daily_spark_handcuff.jpg?v=1791285932", desc: "Sleek everyday bangle with crystal row accents." },
+      { name: "Diamond Nail Handcuff", cat: "Handcuffs", price: 1000, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_nail_handcuff.png?v=1791282802", desc: "Open cuff bangle with clear pavé crystal accents." },
+      { name: "Flower Bliss Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Flowebliass_handcuff_2.jpg?v=1791130966", desc: "Floral motifs with clear stone accents." },
+      { name: "Honeycomb Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Honeycomb_handcuff_1.jpg?v=1791129280", desc: "Hexagonal crystal-set geometric bangle." },
+      { name: "Sapphire Bloom Handcuff", cat: "Handcuffs", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Sapphire_bloom_hand_1.png?v=1789744290", desc: "Blue enamel floral gold-plated bangle." },
+      { name: "White Bloom Handcuff", cat: "Handcuffs", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/White_Bloom_Handcuff_2.png?v=1789744906", desc: "Black and white floral enamel bangle." },
+      { name: "Black Bloom Handcuff", cat: "Handcuffs", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Black_Bloom_Handcuff.png?v=1789743339", desc: "Dark floral enamel gold-plated bangle." },
+      { name: "Diamond Check Handcuff", cat: "Handcuffs", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_check_handcuff_1.png?v=1789742721", desc: "Geometric black enamel and crystal bangle." },
+      { name: "Cobra Weave Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Cobra_Weave_Handcuff.jpg?v=1789735699", desc: "Woven mesh bangle with black inlay details." },
+      { name: "Aurora Slim Handcuff", cat: "Handcuffs", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Aurora_slim_handcuff.png?v=1789731399", desc: "Channel-set baguette clear stones slim bangle." },
+      { name: "Duo Spark Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Duo_spark_handcuff_2.png?v=1787492994", desc: "Two parallel rows of pavé-set clear stones." },
+      { name: "Orbit Handcuff", cat: "Handcuffs", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Orbit_handcuff.png?v=1783201103", desc: "Diamond-studded bangle with circle center charm." },
+      { name: "Diamond Dust Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_Dust_handcuff.png?v=1783200278", desc: "Finely textured sparkling cuff bangle." },
+      { name: "Icon Handcuff", cat: "Handcuffs", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Icon_Handcuff.png?v=1783199377", desc: "Structural high-polish diamond-studded cuff." },
+      { name: "Eternity Line Handcuff", cat: "Handcuffs", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Eternity_line_handcuff.jpg?v=1783165980", desc: "Minimalist embedded-stone eternity cuff." },
+      { name: "Black Clover Luxe Handcuff", cat: "Handcuffs", price: 850, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Black_clover_luxe_handcuff.png?v=1783164480", desc: "Black clover centerpiece with crystal accents." },
 
-    function formatPKR(num) { return "Rs " + num.toLocaleString("en-PK"); }
-    function saveCart() { localStorage.setItem("cp_cart", JSON.stringify(cart)); updateCartUI(); }
+      // Necklaces
+      { name: "Ball Chain Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Ball_chain_necklace.jpg?v=1791286930", desc: "Minimalist gold ball chain stainless steel necklace." },
+      { name: "Pearl Bow Necklace", cat: "Necklaces", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Pearl_bow_necklace_1.png?v=1791284635", desc: "Gold chain with white pearl pendant and bow detail." },
+      { name: "Mini Butterfly Necklace", cat: "Necklaces", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Mini_butterfly_necklace.jpg?v=1791283647", desc: "Delicate gold chain with mini butterfly pendant." },
+      { name: "Heart Necklace", cat: "Necklaces", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Heart_necklace_1.jpg?v=1791124344", desc: "Beaded gold chain with polished heart pendant." },
+      { name: "Golden Heart Necklace", cat: "Necklaces", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Golden_heart_necklace.jpg?v=1791123936", desc: "Classic small polished gold heart pendant." },
+      { name: "Bow Necklace", cat: "Necklaces", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Bow_necklace_2.jpg?v=1791123209", desc: "Sweet bow pendant with small bead accents." },
+      { name: "Snake Necklace", cat: "Necklaces", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Snake_necklace.jpg?v=1791286254", desc: "Sleek liquid-gold snake chain necklace." },
+      { name: "Triple Heart Zircon Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Triple_heart_zircon_necklace.jpg?v=1791119999", desc: "Sparkling zircon heart pendant on beaded chain." },
+      { name: "Onyx Glow Necklace", cat: "Necklaces", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_bd5c748e-d1af-4787-8584-7cf6dedf6fb5.jpg?v=1791117941", desc: "Gold and black onyx contrast pendant." },
+      { name: "Rainbow Drop Necklace", cat: "Necklaces", price: 950, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Rainbow_Drop_Necklace.png?v=1789735047", desc: "Colorful gemstone charms along a gold chain." },
+      { name: "Puffy A Necklace", cat: "Necklaces", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Puffy_A_necklace.jpg?v=1789157364", desc: "Bold puffy initial 'A' pendant necklace." },
+      { name: "Monochrome Heart Necklace", cat: "Necklaces", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Monochrome_Heart_Necklace.jpg?v=1787495434", desc: "Black and white split heart pendant." },
+      { name: "Green Flutter Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Green_Flutter_Necklace.png?v=1787494081", desc: "Green teardrop butterfly pendant with rhinestones." },
+      { name: "Pink Flutter Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Pink_flutter_necklace_2.png?v=1787493781", desc: "Pink teardrop butterfly pendant with rhinestones." },
+      { name: "Love Spark Necklace", cat: "Necklaces", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Love_spark_necklace_1.png?v=1787434608", desc: "Heart-shaped pendant with crystal cluster." },
+      { name: "Swan Pearl Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Swan_pearl_necklace.png?v=1786741886", desc: "Black crystal swan pendant with dangling pearl." },
+      { name: "Midnight Swan Necklace", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Midnight_swan_Necklace.png?v=1783197487", desc: "Diamond-studded swan pendant necklace." },
+      { name: "Lucky Loop Necklace", cat: "Necklaces", price: 600, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Lucky_loop_Necklace.png?v=1783170879", desc: "Looped pendant with sparkling center." },
+      { name: "Luxury Flower Necklace", cat: "Necklaces", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/luxuryflowernecklace_1.png?v=1773414710", desc: "Statement floral pendant stainless steel necklace." },
+      { name: "Luxe Drop Necklace", cat: "Necklaces", price: 750, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/luxedropnecklace.png?v=1773414671", desc: "Diamond-studded geometric drop pendant." },
+      { name: "Eternal Drop Necklace", cat: "Necklaces", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/eternaldropnecklace_1.png?v=1773414653", desc: "Graceful drop pendant with lasting shine." },
+      { name: "Diamond Wing Necklace", cat: "Necklaces", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/diamondwingnecklace_3.png?v=1773414637", desc: "Sparkling crystal wing pendant necklace." },
+      { name: "Enchanter Zircon Necklace", cat: "Necklaces", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Enchanter_Zircon_Necklace.png?v=1773358820", desc: "Red gemstone zircon necklace." },
+      { name: "Fortune Clover Charm Necklace", cat: "Necklaces", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Fortune_Clover_Charm_Necklace.png?v=1773357441", desc: "Hanging clover charm statement necklace." },
+      { name: "Butter Flutter Necklace", cat: "Necklaces", price: 800, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/butter_flutter_necklace_stainless_steel.png?v=1773356839", desc: "Gold chain with green butterfly pendant." },
+      { name: "Milestone Glam Necklace (Clear)", cat: "Necklaces", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/gemstoneglamnecklace_4.png?v=1773334079", desc: "Clear milestone gemstone pendant." },
+      { name: "Milestone Glam Necklace (Green)", cat: "Necklaces", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/gemstoneglamnecklace1.png?v=1773333625", desc: "Green milestone gemstone pendant." },
+      { name: "Milestone Glam Necklace (Black)", cat: "Necklaces", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/gemstoneglamnecklace_1.png?v=1773333761", desc: "Black milestone gemstone pendant." },
+      { name: "Onyx Obsession Necklace (Black)", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/onyxabsessionnecklace2.png?v=1773316538", desc: "Black rectangular onyx pendant necklace." },
+      { name: "Onyx Obsession Necklace (Emerald Green)", cat: "Necklaces", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/onyxabsessionnecklace1.png?v=1773315330", desc: "Emerald green rectangular onyx pendant." },
 
-    function renderProducts() {
-      const q = document.getElementById("searchInput").value.toLowerCase().trim();
-      const filtered = PRODUCTS.filter(p => (activeCategory === "All" || p.category === activeCategory) && (p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q)));
-      productGrid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <img src="${p.image}" alt="${p.title}" loading="lazy" />
-          <div class="card-body">
-            <div class="card-cat">${p.category}</div>
-            <div class="card-title">${p.title}</div>
-            <div class="card-desc">${p.desc}</div>
-            <div class="card-footer">
-              <span class="price">${formatPKR(p.price)}</span>
-              <button class="add-btn" onclick="addToCart(${p.id})">Add to Cart</button>
-            </div>
-          </div>
-        </div>
-      `).join("") || `<p style="color:var(--muted); grid-column:1/-1; text-align:center;">No products found.</p>`;
-    }
+      // Earrings
+      { name: "Sparkle Loop Studs", cat: "Earrings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Sparkle_Loop_Studs_1.jpg?v=1791139126", desc: "Gold hoop studs with clear rhinestone accents." },
+      { name: "Pearly Heart Studs", cat: "Earrings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/rn-image_picker_lib_temp_bc48086f-4447-45f3-9f33-0908c62163ed.jpg?v=1791117941", desc: "Romantic heart-shaped pearl studs." },
+      { name: "Diamond Chain Earcuff", cat: "Earrings", price: 700, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_chain_earcuff.jpg?v=1791138563", desc: "Gold ear cuff with dangling chain drops." },
+      { name: "Drop Threader Studs", cat: "Earrings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Drop_Threader_Studs_1.jpg?v=1791138167", desc: "Long chain drop threader stud earrings." },
+      { name: "Double Glam Hoops", cat: "Earrings", price: 900, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Double_Glam_Hoops.jpg?v=1790458183", desc: "Crescent hoop earrings with clear pavé stones." },
+      { name: "Gold Drip Earcuffs", cat: "Earrings", price: 750, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Gold_drip_earcuffs.jpg?v=1783628184", desc: "Molten-gold silhouette crystal earcuffs." },
+      { name: "Greek Hoop", cat: "Earrings", price: 500, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Greek_hoop.png?v=1783430913", desc: "Classic Greek key pattern hoop earrings." },
+      { name: "Halo Drop Zircon Earrings", cat: "Earrings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Halo_drop_zircon_earrings.png?v=1783429415", desc: "Sparkling zircon halo drop earrings." },
+      { name: "Daisy Bloom Studs", cat: "Earrings", price: 450, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Daisy_Bloom_Studs.jpg?v=1781009090", desc: "Gold flower-shaped everyday studs." },
+      { name: "Chic CC Studs", cat: "Earrings", price: 350, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/chicccstuds_2_5b158ff2-cb35-4a0e-bf93-7aa5d123d2a7.png?v=1775406599", desc: "Silver CC stainless steel waterproof studs." },
+      { name: "Golden Daisy Studs", cat: "Earrings", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/goldendaisystuds_1.jpg?v=1775405528", desc: "Golden daisy flower-shaped studs." },
 
-    function addToCart(id) {
-      const existing = cart.find(item => item.id === id);
-      if (existing) existing.qty += 1;
-      else cart.push({ id, qty: 1 });
-      saveCart();
-      openCart();
-    }
-
-    function changeQty(id, delta) {
-      const item = cart.find(i => i.id === id);
-      if (!item) return;
-      item.qty += delta;
-      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
-      saveCart();
-    }
-
-    function getCartTotals() {
-      const subtotal = cart.reduce((sum, item) => {
-        const p = PRODUCTS.find(prod => prod.id === item.id);
-        return sum + (p ? p.price * item.qty : 0);
-      }, 0);
-      const shipping = subtotal === 0 ? 0 : (subtotal >= CONFIG.FREE_SHIPPING_THRESHOLD ? 0 : CONFIG.STANDARD_SHIPPING);
-      return { subtotal, shipping, total: subtotal + shipping };
-    }
-
-    function updateCartUI() {
-      cartCount.textContent = cart.reduce((s, i) => s + i.qty, 0);
-      if (cart.length === 0) {
-        cartItemsEl.innerHTML = `<p style="color:var(--muted); text-align:center; margin-top:40px;">Your cart is empty.</p>`;
-      } else {
-        cartItemsEl.innerHTML = cart.map(item => {
-          const p = PRODUCTS.find(prod => prod.id === item.id);
-          return `
-            <div class="cart-item">
-              <img src="${p.image}" alt="${p.title}" />
-              <div class="cart-item-info">
-                <div class="cart-item-title">${p.title}</div>
-                <div class="cart-item-price">${formatPKR(p.price)}</div>
-                <div class="qty-controls">
-                  <button class="qty-btn" onclick="changeQty(${p.id}, -1)">-</button>
-                  <span>${item.qty}</span>
-                  <button class="qty-btn" onclick="changeQty(${p.id}, 1)">+</button>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join("");
-      }
-      const { subtotal, shipping, total } = getCartTotals();
-      cartSubtotalEl.textContent = formatPKR(subtotal);
-      cartShippingEl.textContent = shipping === 0 && subtotal > 0 ? "FREE" : formatPKR(shipping);
-      cartTotalEl.textContent = formatPKR(total);
-    }
-
-    function openCart() { overlay.classList.add("open"); cartDrawer.classList.add("open"); }
-    function closeAll() { overlay.classList.remove("open"); cartDrawer.classList.remove("open"); checkoutModal.classList.remove("open"); }
-
-    document.getElementById("openCartBtn").onclick = openCart;
-    document.getElementById("closeCartBtn").onclick = closeAll;
-    document.getElementById("closeCheckoutBtn").onclick = closeAll;
-    overlay.onclick = closeAll;
-
-    document.getElementById("proceedCheckoutBtn").onclick = () => {
-      if (cart.length === 0) return;
-      document.getElementById("modalTotalSummary").textContent = `Total Payable on Delivery: ${formatPKR(getCartTotals().total)}`;
-      cartDrawer.classList.remove("open");
-      codForm.style.display = "block";
-      orderSuccess.style.display = "none";
-      checkoutModal.classList.add("open");
-    };
-
-    document.getElementById("doneSuccessBtn").onclick = closeAll;
-    document.getElementById("filterBar").onclick = (e) => {
-      if (!e.target.classList.contains("filter-btn")) return;
-      document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
-      e.target.classList.add("active");
-      activeCategory = e.target.dataset.cat;
-      renderProducts();
-    };
-    document.getElementById("searchInput").oninput = renderProducts;
-
-    codForm.onsubmit = async (e) => {
-      e.preventDefault();
-      const btn = document.getElementById("submitOrderBtn");
-      btn.disabled = true;
-      btn.textContent = "Placing Order...";
-      const formData = new FormData(codForm);
-      const orderId = "CP-" + Math.floor(100000 + Math.random() * 900000);
-      const { subtotal, shipping, total } = getCartTotals();
-      const itemsList = cart.map(item => {
-        const p = PRODUCTS.find(prod => prod.id === item.id);
-        return `${p.title} x${item.qty} (${formatPKR(p.price * item.qty)})`;
-      }).join("\n");
-
-      const payload = {
-        access_key: CONFIG.WEB3FORMS_ACCESS_KEY,
-        subject: `New COD Order ${orderId} — Coco Pearls (${formatPKR(total)})`,
-        order_id: orderId,
-        customer_name: formData.get("customer_name"),
-        phone: formData.get("phone"),
-        email: formData.get("email") || "Not provided",
-        city: formData.get("city"),
-        address: formData.get("address"),
-        items: itemsList,
-        subtotal: formatPKR(subtotal),
-        delivery: shipping === 0 ? "FREE" : formatPKR(shipping),
-        total_cod: formatPKR(total)
-      };
-
-      try {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify(payload)
-        });
-        const data = await res.json();
-        if (data.success) {
-          codForm.style.display = "none";
-          orderSuccess.style.display = "block";
-          document.getElementById("orderReceiptId").textContent = `Order Reference: ${orderId}`;
-          cart = [];
-          codForm.reset();
-          saveCart();
-        } else {
-          alert("Order could not be sent right now. Please check your Web3Forms access key.");
-        }
-      } catch {
-        alert("Network error while placing order. Please try again.");
-      } finally {
-        btn.disabled = false;
-        btn.textContent = "Place COD Order";
-      }
-    };
-
-    renderProducts();
-    updateCartUI();
-  </script>
-</body>
-</html>
+      // Anklets
+      { name: "Gold Balls Anklet", cat: "Anklets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Gold_Balls_Anklet.jpg?v=1791120922", desc: "Delicate gold chain anklet with bead charms." },
+      { name: "Twin Bell Anklet", cat: "Anklets", price: 550, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Twin_bell_anklet.jpg?v=1789156673", desc: "Playful gold chain anklet with twin bell charms." },
+      { name: "Diamond Cut Anklet", cat: "Anklets", price: 650, img: "https://cdn.shopify.com/s/files/1/0654/6079/7558/files/Diamond_cut_anklet.png?v=1783169968", desc: "Double chain faceted stainless steel anklet." },
+      { name: "Duo Disc Anklet", cat: "Anklets", price:
