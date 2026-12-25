@@ -13,9 +13,14 @@
       --muted: #b0b3ab;
       --accent: #2c4a3e;
       --accent-hover: #3a6152;
-      --gold: #d4b475;
+      --shopify-bg: #1a1a1a;
+      --shopify-surface: #242424;
+      --shopify-border: #3a3a3a;
+      --shopify-blue: #1773b0;
+      --shopify-blue-hover: #145f91;
+      --shopify-blue-bg: rgba(23, 115, 176, 0.12);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
     body { background: var(--bg); color: var(--text); line-height: 1.5; }
     header {
       position: sticky; top: 0; z-index: 20;
@@ -60,37 +65,109 @@
       padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer;
     }
     .add-btn:hover { background: var(--accent-hover); }
-    /* Modal */
-    .modal-bg {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.75);
-      z-index: 50; justify-content: center; align-items: center; padding: 16px;
+
+    /* Full-Screen Shopify-Style Checkout */
+    .checkout-overlay {
+      display: none; position: fixed; inset: 0; background: var(--shopify-bg);
+      z-index: 100; overflow-y: auto; color: #fff;
     }
-    .modal-bg.open { display: flex; }
-    .modal {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      width: 100%; max-width: 460px; max-height: 90vh; overflow-y: auto; padding: 24px;
+    .checkout-overlay.open { display: block; }
+    .co-header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 20px; border-bottom: 1px solid var(--shopify-border);
+      max-width: 560px; margin: 0 auto;
     }
-    .modal h2 { font-family: Georgia, serif; margin-bottom: 16px; }
-    .cart-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.92rem; }
-    .remove-btn { background: none; border: none; color: #e06c75; cursor: pointer; font-size: 0.85rem; }
-    .total { font-weight: 700; font-size: 1.1rem; margin: 16px 0; display: flex; justify-content: space-between; }
-    form label { display: block; font-size: 0.85rem; color: var(--muted); margin-top: 12px; margin-bottom: 4px; }
-    form input, form textarea {
-      width: 100%; padding: 10px; border-radius: 6px; border: 1px solid var(--border);
-      background: var(--bg); color: var(--text); font-size: 0.95rem;
+    .co-brand { font-size: 1.25rem; font-weight: 600; }
+    .co-close {
+      background: none; border: none; color: #5aa9e6; font-size: 0.95rem; cursor: pointer; font-weight: 500;
     }
-    .submit-btn {
-      width: 100%; margin-top: 18px; padding: 12px; background: var(--accent);
-      color: var(--text); border: none; border-radius: 6px; font-weight: 700; font-size: 1rem; cursor: pointer;
+    .co-summary-bar {
+      background: var(--shopify-surface); border-bottom: 1px solid var(--shopify-border);
     }
-    .close-btn { background: none; border: 1px solid var(--border); color: var(--muted); padding: 6px 12px; border-radius: 6px; cursor: pointer; float: right; }
-    #status { margin-top: 12px; font-size: 0.9rem; color: var(--gold); }
+    .co-summary-inner { max-width: 560px; margin: 0 auto; padding: 16px 20px; }
+    .co-summary-toggle {
+      display: flex; justify-content: space-between; align-items: center;
+      cursor: pointer; font-size: 0.95rem; color: #5aa9e6;
+    }
+    .co-summary-toggle strong { color: #fff; font-size: 1.05rem; }
+    .co-items { margin-top: 16px; border-top: 1px solid var(--shopify-border); padding-top: 14px; }
+    .co-item {
+      display: flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 0.92rem;
+    }
+    .co-thumb {
+      position: relative; width: 58px; height: 58px; border-radius: 8px;
+      border: 1px solid var(--shopify-border); overflow: visible; flex-shrink: 0; background: #2d2d2d;
+    }
+    .co-thumb img { width: 100%; height: 100%; object-fit: cover; border-radius: 7px; }
+    .co-qty-badge {
+      position: absolute; top: -7px; right: -7px; background: #6b6b6b; color: #fff;
+      font-size: 0.72rem; font-weight: 600; width: 20px; height: 20px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .co-item-info { flex: 1; }
+    .co-item-remove { background: none; border: none; color: #8c8c8c; font-size: 0.78rem; cursor: pointer; display: block; margin-top: 2px; text-decoration: underline; }
+    .co-totals { margin-top: 14px; font-size: 0.9rem; }
+    .co-row { display: flex; justify-content: space-between; margin-bottom: 8px; color: #d6d6d6; }
+    .co-row.grand { font-size: 1.12rem; font-weight: 700; color: #fff; margin-top: 12px; padding-top: 8px; }
+    .co-row.grand small { font-size: 0.75rem; font-weight: 400; color: #9c9c9c; margin-right: 6px; }
+
+    .co-body { max-width: 560px; margin: 0 auto; padding: 22px 20px 48px; }
+    .co-section { margin-bottom: 24px; }
+    .co-section h3 { font-size: 1.18rem; font-weight: 600; margin-bottom: 12px; }
+    .co-field { margin-bottom: 12px; }
+    .co-input, .co-select {
+      width: 100%; padding: 13px 12px; border-radius: 8px;
+      border: 1px solid var(--shopify-border); background: #1e1e1e;
+      color: #fff; font-size: 0.94rem; outline: none;
+    }
+    .co-input:focus, .co-select:focus { border-color: var(--shopify-blue); }
+    .co-input::placeholder { color: #8c8c8c; }
+    .co-country-label { font-size: 0.72rem; color: #9c9c9c; margin-bottom: 4px; display: block; }
+    .co-box {
+      border: 1px solid var(--shopify-blue); background: var(--shopify-blue-bg);
+      border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; font-size: 0.94rem;
+    }
+    .co-box-sub { font-size: 0.84rem; color: #b5b5b5; margin-top: 2px; }
+    .co-pay-box {
+      border: 1px solid var(--shopify-blue); border-radius: 8px; overflow: hidden;
+    }
+    .co-pay-head {
+      background: var(--shopify-blue-bg); padding: 14px 16px; font-weight: 600; font-size: 0.94rem;
+      border-bottom: 1px solid var(--shopify-border);
+    }
+    .co-pay-body {
+      background: var(--shopify-surface); padding: 14px 16px; font-size: 0.88rem; color: #d6d6d6; line-height: 1.5;
+    }
+    .co-radio-group { border: 1px solid var(--shopify-border); border-radius: 8px; overflow: hidden; }
+    .co-radio-row {
+      display: flex; align-items: center; gap: 10px; padding: 14px 16px; font-size: 0.92rem; cursor: pointer;
+      border-bottom: 1px solid var(--shopify-border);
+    }
+    .co-radio-row:last-child { border-bottom: none; }
+    .co-radio-row.selected { background: var(--shopify-blue-bg); border-color: var(--shopify-blue); }
+    .co-radio-row input { accent-color: var(--shopify-blue); width: 16px; height: 16px; }
+    .co-bottom-total {
+      display: flex; align-items: center; gap: 12px; padding: 18px 0 14px;
+    }
+    .co-bottom-thumb { width: 46px; height: 46px; border-radius: 6px; object-fit: cover; border: 1px solid var(--shopify-border); background: #2d2d2d; }
+    .co-bottom-info { flex: 1; }
+    .co-bottom-info div:first-child { font-weight: 600; font-size: 0.95rem; }
+    .co-bottom-info div:last-child { font-size: 0.8rem; color: #9c9c9c; }
+    .co-bottom-price { font-weight: 700; font-size: 1.08rem; }
+    .co-bottom-price small { font-size: 0.74rem; color: #9c9c9c; font-weight: 400; margin-right: 4px; }
+    .co-submit {
+      width: 100%; padding: 16px; border-radius: 8px; border: none;
+      background: var(--shopify-blue); color: #fff; font-size: 1.02rem; font-weight: 600; cursor: pointer;
+    }
+    .co-submit:hover { background: var(--shopify-blue-hover); }
+    #status { margin-top: 14px; font-size: 0.92rem; color: #f5c26b; text-align: center; }
+    .co-footer { margin-top: 22px; font-size: 0.82rem; color: #5aa9e6; text-align: left; }
   </style>
 </head>
 <body>
   <header>
     <div class="brand">COCO PEARLS</div>
-    <button class="cart-btn" onclick="openCart()">Cart ( <span id="cart-count">0</span> )</button>
+    <button class="cart-btn" onclick="openCheckout()">Cart ( <span id="cart-count">0</span> )</button>
   </header>
 
   <section class="hero">
@@ -101,29 +178,110 @@
   <div class="filters" id="filters"></div>
   <main class="grid" id="grid"></main>
 
-  <div class="modal-bg" id="cart-modal">
-    <div class="modal">
-      <button class="close-btn" onclick="closeCart()">Close</button>
-      <h2>Your Cart</h2>
-      <div id="cart-items"></div>
-      <div class="cart-item"><span>Subtotal</span><span>Rs <span id="cart-subtotal">0</span></span></div>
-      <div class="cart-item"><span>Delivery Charges</span><span>Rs <span id="cart-delivery">0</span></span></div>
-      <div class="cart-item"><span>GST (4%)</span><span>Rs <span id="cart-gst">0</span></span></div>
-      <div class="total"><span>Total</span><span>Rs <span id="cart-total">0</span></span></div>
-      <form id="order-form">
-        <input type="hidden" name="access_key" value="B3dc02f2-6174-4216-9344-932aaf359e8d" />
-        <input type="hidden" name="subject" value="New COD Order — Coco Pearls" />
-        <input type="hidden" name="order_summary" id="order-summary" />
-        <label>Full Name</label>
-        <input type="text" name="name" required placeholder="Your full name" />
-        <label>Phone Number (WhatsApp)</label>
-        <input type="tel" name="phone" required placeholder="03XX-XXXXXXX" />
-        <label>Delivery Address & City</label>
-        <textarea name="address" rows="3" required placeholder="House/Street, Area, City"></textarea>
-        <button type="submit" class="submit-btn">Place COD Order</button>
-        <div id="status"></div>
-      </form>
+  <!-- Full-Screen Shopify-Style Checkout -->
+  <div class="checkout-overlay" id="checkout-overlay">
+    <div class="co-header">
+      <div class="co-brand">Coco Pearls</div>
+      <button class="co-close" onclick="closeCheckout()">Back to store</button>
     </div>
+
+    <div class="co-summary-bar">
+      <div class="co-summary-inner">
+        <div class="co-summary-toggle" onclick="toggleSummary()">
+          <span>Order summary <span id="summary-arrow">^</span></span>
+          <strong id="co-top-total">Rs 0.00</strong>
+        </div>
+        <div id="co-summary-body">
+          <div class="co-items" id="co-items"></div>
+          <div class="co-totals">
+            <div class="co-row"><span>Subtotal</span><span id="co-subtotal">Rs 0.00</span></div>
+            <div class="co-row"><span>Shipping</span><span id="co-shipping">Rs 250.00</span></div>
+            <div class="co-row"><span>Tax 4%</span><span id="co-tax">Rs 0.00</span></div>
+            <div class="co-row grand"><span>Total</span><span><small>PKR</small><span id="co-grand">Rs 0.00</span></span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <form class="co-body" id="order-form">
+      <input type="hidden" name="access_key" value="b3dc02f2-6174-4216-9344-932aaf359e8d" />
+      <input type="hidden" name="subject" value="New COD Order — Coco Pearls" />
+      <input type="hidden" name="order_summary" id="order-summary" />
+
+      <div class="co-section">
+        <h3>Contact</h3>
+        <div class="co-field">
+          <input class="co-input" type="tel" name="whatsapp" required placeholder="Whatsapp number for order confirmation" />
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3>Delivery</h3>
+        <div class="co-field">
+          <label class="co-country-label">Country/Region</label>
+          <select class="co-select" name="country">
+            <option value="Pakistan" selected>Pakistan</option>
+          </select>
+        </div>
+        <div class="co-field"><input class="co-input" type="text" name="first_name" required placeholder="First name" /></div>
+        <div class="co-field"><input class="co-input" type="text" name="last_name" required placeholder="Last name" /></div>
+        <div class="co-field"><input class="co-input" type="text" name="address" required placeholder="Address" /></div>
+        <div class="co-field"><input class="co-input" type="text" name="apartment" placeholder="Apartment, suite, etc. (optional)" /></div>
+        <div class="co-field"><input class="co-input" type="text" name="city" required placeholder="City" /></div>
+        <div class="co-field"><input class="co-input" type="text" name="postal_code" placeholder="Postal code" /></div>
+        <div class="co-field"><input class="co-input" type="tel" name="phone" required placeholder="Phone" /></div>
+      </div>
+
+      <div class="co-section">
+        <h3>Shipping method</h3>
+        <div class="co-box">
+          <div>
+            <div><strong>Standard</strong></div>
+            <div class="co-box-sub">5 to 8 business days</div>
+          </div>
+          <strong>Rs 250.00</strong>
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3>Payment</h3>
+        <p style="font-size:0.84rem;color:#9c9c9c;margin-bottom:10px;">All transactions are secure and encrypted.</p>
+        <div class="co-pay-box">
+          <div class="co-pay-head">Cash on Delivery (COD)</div>
+          <div class="co-pay-body">
+            Delivery time is 3 to 6 working days after getting confirmation from customer on Whatsapp<br />
+            Courier service : Shipx.pk
+          </div>
+        </div>
+      </div>
+
+      <div class="co-section">
+        <h3>Billing address</h3>
+        <div class="co-radio-group">
+          <label class="co-radio-row selected" onclick="selectBilling(this)">
+            <input type="radio" name="billing_address" value="Same as shipping address" checked />
+            Same as shipping address
+          </label>
+          <label class="co-radio-row" onclick="selectBilling(this)">
+            <input type="radio" name="billing_address" value="Use a different billing address" />
+            Use a different billing address
+          </label>
+        </div>
+      </div>
+
+      <div class="co-bottom-total">
+        <img id="co-bottom-img" class="co-bottom-thumb" src="" alt="" style="display:none;" />
+        <div class="co-bottom-info">
+          <div>Total</div>
+          <div id="co-bottom-count">0 items</div>
+        </div>
+        <div class="co-bottom-price"><small>PKR</small><span id="co-bottom-grand">Rs 0.00</span></div>
+      </div>
+
+      <button type="submit" class="co-submit">Complete order</button>
+      <div id="status"></div>
+      <div class="co-footer">Terms and policies</div>
+    </form>
   </div>
 
   <script>
@@ -311,8 +469,7 @@
     let cart = [];
 
     function renderFilters() {
-      const el = document.getElementById("filters");
-      el.innerHTML = CATEGORIES.map(c =>
+      document.getElementById("filters").innerHTML = CATEGORIES.map(c =>
         `<button class="filter-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c}')">${c}</button>`
       ).join("");
     }
@@ -346,47 +503,84 @@
       document.getElementById("cart-count").textContent = cart.length;
     }
 
-    function openCart() {
-      const box = document.getElementById("cart-items");
+    function fmt(n) { return "Rs " + Number(n).toFixed(2); }
+
+    function openCheckout() {
+      const itemsEl = document.getElementById("co-items");
       if (!cart.length) {
-        box.innerHTML = "<p style='color:#b0b3ab;'>Your cart is empty.</p>";
+        itemsEl.innerHTML = "<p style='color:#9c9c9c;font-size:0.9rem;margin-bottom:10px;'>Your cart is empty.</p>";
       } else {
-        box.innerHTML = cart.map((item, i) =>
-          `<div class="cart-item">
-            <span>${item.name} — Rs ${item.price}</span>
-            <button class="remove-btn" onclick="removeItem(${i})">Remove</button>
-          </div>`
-        ).join("");
+        itemsEl.innerHTML = cart.map((item, i) => `
+          <div class="co-item">
+            <div class="co-thumb">
+              <img src="${item.img}" alt="${item.name}" />
+              <span class="co-qty-badge">1</span>
+            </div>
+            <div class="co-item-info">
+              <div>${item.name}</div>
+              <button class="co-item-remove" onclick="removeItem(${i})">Remove</button>
+            </div>
+            <div>${fmt(item.price)}</div>
+          </div>
+        `).join("");
       }
+
       const subtotal = cart.reduce((s, p) => s + p.price, 0);
-      const delivery = cart.length ? DELIVERY_FEE : 0;
-      const gst = Math.round(subtotal * 0.04);
-      const total = subtotal + delivery + gst;
-      document.getElementById("cart-subtotal").textContent = subtotal;
-      document.getElementById("cart-delivery").textContent = delivery;
-      document.getElementById("cart-gst").textContent = gst;
-      document.getElementById("cart-total").textContent = total;
+      const shipping = cart.length ? DELIVERY_FEE : 0;
+      const tax = Math.round(subtotal * 0.04);
+      const total = subtotal + shipping + tax;
+
+      document.getElementById("co-top-total").textContent = fmt(total);
+      document.getElementById("co-subtotal").textContent = fmt(subtotal);
+      document.getElementById("co-shipping").textContent = fmt(shipping);
+      document.getElementById("co-tax").textContent = fmt(tax);
+      document.getElementById("co-grand").textContent = fmt(total);
+      document.getElementById("co-bottom-grand").textContent = fmt(total);
+      document.getElementById("co-bottom-count").textContent = cart.length === 1 ? "1 item" : `${cart.length} items`;
+
+      const bottomImg = document.getElementById("co-bottom-img");
+      if (cart.length) {
+        bottomImg.src = cart[0].img;
+        bottomImg.style.display = "block";
+      } else {
+        bottomImg.style.display = "none";
+      }
+
       document.getElementById("order-summary").value =
-        cart.map(p => `${p.name} (Rs ${p.price})`).join("\n") +
-        `\nSubtotal: Rs ${subtotal}\nDelivery Charges: Rs ${delivery}\nGST (4%): Rs ${gst}\nTotal: Rs ${total}`;
-      document.getElementById("cart-modal").classList.add("open");
+        cart.map(p => `${p.name} (${fmt(p.price)})`).join("\n") +
+        `\nSubtotal: ${fmt(subtotal)}\nShipping: ${fmt(shipping)}\nTax 4%: ${fmt(tax)}\nTotal: PKR ${fmt(total)}`;
+
+      document.getElementById("checkout-overlay").classList.add("open");
     }
 
     function removeItem(i) {
       cart.splice(i, 1);
       document.getElementById("cart-count").textContent = cart.length;
-      openCart();
+      openCheckout();
     }
 
-    function closeCart() {
-      document.getElementById("cart-modal").classList.remove("open");
+    function closeCheckout() {
+      document.getElementById("checkout-overlay").classList.remove("open");
+    }
+
+    function toggleSummary() {
+      const body = document.getElementById("co-summary-body");
+      const arrow = document.getElementById("summary-arrow");
+      const hidden = body.style.display === "none";
+      body.style.display = hidden ? "block" : "none";
+      arrow.textContent = hidden ? "^" : "v";
+    }
+
+    function selectBilling(label) {
+      document.querySelectorAll(".co-radio-row").forEach(el => el.classList.remove("selected"));
+      label.classList.add("selected");
     }
 
     document.getElementById("order-form").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!cart.length) { document.getElementById("status").textContent = "Add at least one item first."; return; }
       const status = document.getElementById("status");
-      status.textContent = "Sending order...";
+      if (!cart.length) { status.textContent = "Please add at least one item to your cart first."; return; }
+      status.textContent = "Completing order...";
       try {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST", body: new FormData(e.target)
@@ -398,7 +592,7 @@
           document.getElementById("cart-count").textContent = 0;
           e.target.reset();
         } else {
-          status.textContent = data.message || "Web3Forms error. Please check your access key.";
+          status.textContent = data.message || "Error submitting order. Please try again.";
         }
       } catch (err) {
         status.textContent = "Network error. Please try again.";
