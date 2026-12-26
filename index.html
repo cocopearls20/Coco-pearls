@@ -275,6 +275,58 @@
     let activeCat = "All";
     let cart = [];
 
+    function parseVariantEntry(v) {
+      if (v && typeof v === "object") {
+        return {
+          label: String(v.label || "").trim(),
+          qty: v.qty !== null && v.qty !== undefined && v.qty !== "" ? Number(v.qty) : null
+        };
+      }
+      const s = String(v || "").trim();
+      const m = s.match(/^(.*):(\d+)$/);
+      if (m) return { label: m[1].trim(), qty: Number(m[2]) };
+      return { label: s, qty: null };
+    }
+
+    function getNormalizedCat(p) {
+      const name = String(p.name || "").toLowerCase();
+      const cat = String(p.cat || "").trim().toLowerCase();
+      if (name.includes("handcuff") || name.includes("cuff")) return "Handcuffs";
+      if (cat.includes("ring") || name.includes("ring")) return "Rings";
+      if (cat.includes("necklace") || name.includes("necklace") || name.includes("chain")) return "Necklaces";
+      if (cat.includes("earring") || name.includes("earring") || name.includes("stud") || name.includes("hoop")) return "Earrings";
+      if (cat.includes("anklet") || name.includes("anklet")) return "Anklets";
+      if (cat.includes("bracelet") || name.includes("bracelet") || name.includes("bangle")) return "Bracelets";
+      if (cat.includes("set") || name.includes("set")) return "Jewelry Sets";
+      return p.cat || "Other";
+    }
+
+    function cleanDisplayLabel(label, cat) {
+      const raw = String(label || "").trim();
+      if (/^\d+$/.test(raw) && String(cat).toLowerCase().includes("ring")) {
+        return `Size ${raw}`;
+      }
+      return raw;
+    }
+
+    function formatVariantOption(label, qty, cat) {
+      const clean = cleanDisplayLabel(label, cat);
+      if (qty === null) return clean;
+      if (qty <= 0) return `${clean} (Sold out)`;
+      return `${clean} (${qty} left)`;
+    }
+
+    function getVariantPrice(p, variantLabel) {
+      const m = String(variantLabel || "").match(/\(Rs\s*(\d+)/i);
+      return m ? Number(m[1]) : Number(p.price || 0);
+    }
+
+    function getVariantCompare(p, variantLabel) {
+      const m = String(variantLabel || "").match(/was\s*Rs\s*(\d+)/i);
+      if (m) return Number(m[1]);
+      return p.compare ? Number(p.compare) : null;
+    }
+
     async function loadProducts() {
       const status = document.getElementById("statusMsg");
       try {
@@ -295,7 +347,7 @@
     }
 
     function renderFilters() {
-      const cats = ["All", ...new Set(products.map(p => p.cat).filter(Boolean))];
+      const cats = ["All", ...new Set(products.map(p => getNormalizedCat(p)).filter(Boolean))];
       const el = document.getElementById("filters");
       el.innerHTML = cats.map(c =>
         `<button class="filter-btn ${c === activeCat ? 'active' : ''}" onclick="setCat('${c.replace(/'/g, "\\'")}')">${c}</button>`
@@ -308,40 +360,91 @@
       renderProducts();
     }
 
+    function updateVariantPrice(index) {
+      const p = products[index];
+      const sel = document.getElementById(`var-${index}`);
+      const priceEl = document.getElementById(`price-${index}`);
+      const compareEl = document.getElementById(`compare-${index}`);
+      const stockEl = document.getElementById(`stock-${index}`);
+      const btnEl = document.getElementById(`add-${index}`);
+      if (!p || !sel) return;
+
+      const opt = sel.options[sel.selectedIndex];
+      const vQty = opt && opt.dataset.qty !== "" ? Number(opt.dataset.qty) : Number(p.stock || 0);
+      const newPrice = getVariantPrice(p, sel.value);
+      const newCompare = getVariantCompare(p, sel.value);
+
+      if (priceEl) priceEl.textContent = `Rs ${newPrice.toLocaleString()}`;
+      if (compareEl) {
+        if (newCompare && newCompare > newPrice) {
+          compareEl.textContent = `Rs ${newCompare.toLocaleString()}`;
+          compareEl.style.display = "inline";
+        } else {
+          compareEl.style.display = "none";
+        }
+      }
+      if (stockEl) {
+        stockEl.textContent = vQty <= 0 ? "Sold out" : (vQty <= 3 ? `Only ${vQty} left` : "In stock");
+        stockEl.className = vQty <= 0 ? "stock-tag out" : "stock-tag";
+      }
+      if (btnEl) {
+        btnEl.disabled = vQty <= 0;
+        btnEl.textContent = vQty <= 0 ? "Sold out" : "Add to bag";
+      }
+    }
+
     function renderProducts() {
       const grid = document.getElementById("productGrid");
-      const list = activeCat === "All" ? products : products.filter(p => p.cat === activeCat);
+      const list = activeCat === "All"
+        ? products
+        : products.filter(p => getNormalizedCat(p) === activeCat);
 
-      grid.innerHTML = list.map((p, idx) => {
+      grid.innerHTML = list.map((p) => {
         const realIndex = products.indexOf(p);
-        const soldOut = p.stock <= 0;
-        const hasVariants = p.variants && p.variants.length > 0;
-        const stockText = soldOut
-          ? `<div class="stock-tag out">Sold out</div>`
-          : (p.stock <= 3 ? `<div class="stock-tag">Only ${p.stock} left</div>` : `<div class="stock-tag">In stock</div>`);
+        const displayCat = getNormalizedCat(p);
+        const parsedVars = (p.variants || []).map(parseVariantEntry);
+        const hasVariants = parsedVars.length > 0;
+        const firstAvail = parsedVars.find(v => v.qty === null || v.qty > 0) || parsedVars[0];
+        const activeQty = hasVariants && firstAvail && firstAvail.qty !== null ? firstAvail.qty : Number(p.stock || 0);
+        const soldOut = Number(p.stock || 0) <= 0 || (hasVariants && parsedVars.every(v => v.qty !== null && v.qty <= 0));
+        const activePrice = hasVariants && firstAvail ? getVariantPrice(p, firstAvail.label) : Number(p.price || 0);
+        const activeCompare = hasVariants && firstAvail ? getVariantCompare(p, firstAvail.label) : (p.compare ? Number(p.compare) : null);
+
+        const stockText = activeQty <= 0
+          ? `<div class="stock-tag out" id="stock-${realIndex}">Sold out</div>`
+          : (activeQty <= 3
+              ? `<div class="stock-tag" id="stock-${realIndex}">Only ${activeQty} left</div>`
+              : `<div class="stock-tag" id="stock-${realIndex}">In stock</div>`);
 
         return `
           <div class="card">
             <div class="img-wrap">
               <img src="${p.img}" alt="${p.name}" loading="lazy" />
               ${p.isNew ? `<span class="badge badge-new">New</span>` : ""}
-              ${p.compare && p.compare > p.price ? `<span class="badge badge-sale">Sale</span>` : ""}
+              ${activeCompare && activeCompare > activePrice ? `<span class="badge badge-sale">Sale</span>` : ""}
               ${soldOut ? `<span class="badge badge-out">Sold out</span>` : ""}
             </div>
             <div class="card-body">
-              <div class="cat">${p.cat}</div>
+              <div class="cat">${displayCat}</div>
               <div class="title">${p.name}</div>
               <div class="price-row">
-                <span class="price">Rs ${p.price.toLocaleString()}</span>
-                ${p.compare && p.compare > p.price ? `<span class="compare">Rs ${p.compare.toLocaleString()}</span>` : ""}
+                <span class="price" id="price-${realIndex}">Rs ${activePrice.toLocaleString()}</span>
+                <span class="compare" id="compare-${realIndex}" style="display:${activeCompare && activeCompare > activePrice ? 'inline' : 'none'}">
+                  ${activeCompare && activeCompare > activePrice ? `Rs ${activeCompare.toLocaleString()}` : ""}
+                </span>
               </div>
               ${stockText}
               ${hasVariants ? `
-                <select class="variant-select" id="var-${realIndex}" ${soldOut ? "disabled" : ""}>
-                  ${p.variants.map(v => `<option value="${v}">${v}</option>`).join("")}
+                <select class="variant-select" id="var-${realIndex}" onchange="updateVariantPrice(${realIndex})" ${soldOut ? "disabled" : ""}>
+                  ${parsedVars.map(v => {
+                    const vOut = v.qty !== null && v.qty <= 0;
+                    const isSelected = firstAvail && v.label === firstAvail.label ? "selected" : "";
+                    const display = formatVariantOption(v.label, v.qty, displayCat);
+                    return `<option value="${v.label.replace(/"/g, '&quot;')}" data-qty="${v.qty === null ? '' : v.qty}" ${vOut ? "disabled" : ""} ${isSelected}>${display}</option>`;
+                  }).join("")}
                 </select>
               ` : ""}
-              <button class="add-btn" onclick="addToCart(${realIndex})" ${soldOut ? "disabled" : ""}>
+              <button class="add-btn" id="add-${realIndex}" onclick="addToCart(${realIndex})" ${soldOut ? "disabled" : ""}>
                 ${soldOut ? "Sold out" : "Add to bag"}
               </button>
             </div>
@@ -352,33 +455,41 @@
 
     function addToCart(index) {
       const p = products[index];
-      if (!p || p.stock <= 0) return;
+      if (!p || Number(p.stock || 0) <= 0) return;
 
+      const displayCat = getNormalizedCat(p);
       const sel = document.getElementById(`var-${index}`);
-      const variant = sel ? sel.value : "";
+      const rawLabel = sel ? sel.value : "";
+      const displayVariant = rawLabel ? cleanDisplayLabel(rawLabel, displayCat) : "";
+      const opt = sel ? sel.options[sel.selectedIndex] : null;
+      const maxStock = opt && opt.dataset.qty !== "" ? Number(opt.dataset.qty) : Number(p.stock || 0);
 
-      // Check total quantity of this SKU already in cart against live stock
-      const totalInCartForSku = cart
-        .filter(i => i.sku === p.sku)
-        .reduce((sum, i) => sum + i.qty, 0);
-
-      if (totalInCartForSku >= p.stock) {
-        alert(`Sorry, only ${p.stock} piece(s) of "${p.name}" available in stock.`);
+      if (maxStock <= 0) {
+        alert(`Sorry, "${p.name}"${displayVariant ? ` (${displayVariant})` : ""} is sold out.`);
         return;
       }
 
-      const existing = cart.find(i => i.sku === p.sku && i.variant === variant);
+      const existing = cart.find(i => i.sku === p.sku && i.variant === rawLabel);
+      const currentInCart = existing ? existing.qty : 0;
+
+      if (currentInCart >= maxStock) {
+        alert(`Sorry, only ${maxStock} piece(s) left of "${p.name}"${displayVariant ? ` (${displayVariant})` : ""}.`);
+        return;
+      }
+
       if (existing) {
         existing.qty += 1;
+        existing.maxStock = maxStock;
       } else {
         cart.push({
           sku: p.sku,
           name: p.name,
-          price: p.price,
+          price: getVariantPrice(p, rawLabel),
           img: p.img,
-          variant,
+          variant: rawLabel,
+          displayVariant,
           qty: 1,
-          maxStock: p.stock
+          maxStock
         });
       }
       updateCartUI();
@@ -389,14 +500,9 @@
       const item = cart[idx];
       if (!item) return;
 
-      if (delta > 0) {
-        const totalForSku = cart
-          .filter(i => i.sku === item.sku)
-          .reduce((sum, i) => sum + i.qty, 0);
-        if (totalForSku >= item.maxStock) {
-          alert(`Only ${item.maxStock} piece(s) available in stock.`);
-          return;
-        }
+      if (delta > 0 && item.qty >= item.maxStock) {
+        alert(`Only ${item.maxStock} piece(s) available in stock for ${item.displayVariant || item.variant || item.name}.`);
+        return;
       }
       item.qty += delta;
       if (item.qty <= 0) cart.splice(idx, 1);
@@ -427,7 +533,7 @@
           <img src="${item.img}" alt="${item.name}" />
           <div class="cart-item-info">
             <div class="cart-item-name">${item.name}</div>
-            ${item.variant ? `<div class="cart-item-var">${item.variant}</div>` : ""}
+            ${item.displayVariant || item.variant ? `<div class="cart-item-var">${item.displayVariant || item.variant}</div>` : ""}
             <div style="font-size:0.85rem;font-weight:600;margin-top:2px;">Rs ${(item.price * item.qty).toLocaleString()}</div>
             <div class="qty-row">
               <button class="qty-btn" onclick="changeQty(${idx}, -1)">-</button>
@@ -509,7 +615,7 @@
           cart = [];
           updateCartUI();
           e.target.reset();
-          await loadProducts(); // Refresh live stock immediately
+          await loadProducts();
         } else {
           alertBox.className = "order-alert err";
           alertBox.textContent = data.message || "Could not place order. Please check your cart.";
